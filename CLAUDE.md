@@ -20,6 +20,9 @@ suite; the only tooling is one dependency-free Python script.
 - The `PAGES` list in the script decides what is rendered, with per-page column width, highlighted navbar
   entry, and trailing blank space. `NAV_ITEMS` defines the navbar; commented-out entries are hidden on purpose
   (Publications, Blog, About are currently hidden, though their pages still exist).
+- Blog posts (`blog_post(...)` in `PAGES`) get the column class `col-12 post` instead of a width-based one. The
+  `.post` rules in the `<style>` block of `base.html` give them a narrow, centered reading column with larger
+  text and line spacing; change the look of all templated posts there, not in the fragments.
 - Generated outputs: `index`, `about`, `blog`, `contact`, `publications`, `recommendations`, `resume`, and
   `blogs/{thinking_outside_the_box,you_gotta_have_steel_in_the_wall,kral_ciplak,maniler,iran_izlenimleri,kucuk_adam,glass_ceiling}.html`.
 

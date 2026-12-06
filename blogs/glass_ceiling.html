@@ -17,6 +17,53 @@
         max-width: 1320px;
       }
     }
+
+    /* Blog posts: a narrow, centered reading column with roomier line spacing. */
+    .post {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding-top: 3rem;
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: #24292f;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .post h1 {
+      margin-bottom: 2rem;
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .post h2 {
+      margin: 2.5rem 0 1rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .post p,
+    .post ul {
+      margin-bottom: 1.5rem;
+    }
+
+    .post li {
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 575.98px) {
+      .post {
+        padding-top: 2rem;
+        font-size: 1.0625rem;
+        line-height: 1.7;
+      }
+
+      .post h1 {
+        font-size: 1.875rem;
+      }
+    }
   </style>
 
   <title>akurmustafa</title>
@@ -49,7 +96,7 @@
 
   <div class="container">
     <div class="row">
-      <div class="col-lg-10 col-sm-12 col-md-11">
+      <div class="col-12 post">
         <h1>Glass Ceiling</h1>
         <p>
             In primary school and high school, I was a very successful student. Most of the time, I understood the topics right away during the first lecture. If that was not enough for me, reading the relevant section of the textbook once made me understand the topic. This was especially true for “hard” classes such as math and physics.

@@ -26,6 +26,9 @@ NAV_ITEM_TEMPLATE = """\
           </li>"""
 
 COLUMN_CLASS = "col-lg-{width} col-sm-12 col-md-11"
+# Blog posts use a narrow, centered reading column instead; it is styled by the
+# `.post` rules in base.html.
+POST_COLUMN_CLASS = "col-12 post"
 # Blank space at the bottom of long pages, so the text doesn't end at the very
 # bottom of the window.
 BOTTOM_SPACING_LINES = 9
@@ -36,11 +39,12 @@ class Page:
     name: str  # path of the page without extension, relative to the repo root
     nav_key: str  # navbar entry highlighted on this page
     width: int = 10  # Bootstrap column width on large screens
+    column_class: str = ""  # overrides the width-based column class when set
     bottom_spacing: int = 0  # number of trailing <br>s
 
 
 def blog_post(name):
-    return Page("blogs/" + name, "blog", bottom_spacing=BOTTOM_SPACING_LINES)
+    return Page("blogs/" + name, "blog", column_class=POST_COLUMN_CLASS, bottom_spacing=BOTTOM_SPACING_LINES)
 
 
 PAGES = [
@@ -93,7 +97,7 @@ def render(base, page):
         base,
         home_class=nav_class("home", page.nav_key, "nav-link"),
         nav_items=render_nav_items(page.nav_key),
-        column_class=COLUMN_CLASS.format(width=page.width),
+        column_class=page.column_class or COLUMN_CLASS.format(width=page.width),
         content=content,
         bottom_spacing="\n".join(["        <br>"] * page.bottom_spacing),
     )
